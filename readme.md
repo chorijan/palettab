@@ -11,10 +11,16 @@ This is a **maintained fork** of the original
 extension ecosystem:
 
 - **Manifest V3** — migrated from the deprecated MV2 so it loads in modern Chrome.
-- **Dark theme** — the interface and landing page use a shared dark palette
-  (dark mode originally by [Efskap](https://github.com/efskap)).
+- **Dark theme** — the interface and landing page use a shared dark palette.
+  The extension's dark styling and dynamic per-swatch text color come from
+  [efskap/palettab-dark](https://github.com/efskap/palettab-dark); the dark
+  landing page is new here.
 - **Modern new-tab indicator** — the landing page's old Chrome "+" image is now
   an inline, theme-aware SVG.
+
+Lineage: [tholman/palettab](https://github.com/tholman/palettab) → efskap's
+[dark edit + dynamic text color](https://github.com/efskap/palettab-dark) → this
+Manifest V3 fork.
 
 ## Screenshots
 
