@@ -5,9 +5,6 @@
  * Copyright (C) 2013 Tim Holman, http://tholman.com
  */
 /*********************************************
- * Mixins
- *********************************************/
-/*********************************************
  * Dark theme tokens
  *********************************************/
 /**
@@ -68,10 +65,6 @@ body {
   background: var(--color-surface);
 }
 .left .colors .color {
-  -webkit-transition: background-color 800ms ease-in-out;
-  -moz-transition: background-color 800ms ease-in-out;
-  -ms-transition: background-color 800ms ease-in-out;
-  -o-transition: background-color 800ms ease-in-out;
   transition: background-color 800ms ease-in-out;
   box-shadow: inset -2px 0 5px -2px rgba(0, 0, 0, 0.1);
   float: left;
@@ -203,16 +196,6 @@ body {
   outline-offset: 2px;
 }
 
-.sharing {
-  position: absolute;
-  bottom: 15px;
-  right: 15px;
-}
-.sharing .twitter-share-button {
-  vertical-align: bottom;
-  margin-right: 10px;
-}
-
 .us {
   font-family: "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", Geneva, Verdana, sans-serif;
   margin-left: -250px;
@@ -263,9 +246,9 @@ body {
 }
 
 .card-holster {
-  -webkit-transform-origin: 50% 50%;
-  -webkit-transform-style: preserve-3d;
-  -webkit-perspective: 1800px;
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  perspective: 1800px;
   height: 520px;
   width: 345px;
   position: absolute;
@@ -276,67 +259,31 @@ body {
 }
 .card-holster .shine {
   box-shadow: 0px 0px 90px 15px rgba(255, 255, 255, 0.3);
-  -webkit-transform: translateY(50px) translateX(0px) rotateZ(-35deg);
-  -moz-transform: translateY(50px) translateX(0px) rotateZ(-35deg);
-  -ms-transform: translateY(50px) translateX(0px) rotateZ(-35deg);
-  -o-transform: translateY(50px) translateX(0px) rotateZ(-35deg);
   transform: translateY(50px) translateX(0px) rotateZ(-35deg);
 }
 .card-holster.inactive {
-  -webkit-transition: -webkit-transform 0ms ease-in-out;
-  -moz-transition: -moz-transform 0ms ease-in-out;
-  -ms-transition: -ms-transform 0ms ease-in-out;
-  -o-transition: -o-transform 0ms ease-in-out;
   transition: transform 0ms ease-in-out;
 }
 .card-holster.active {
-  -webkit-transition: -webkit-transform 800ms ease-in-out;
-  -moz-transition: -moz-transform 800ms ease-in-out;
-  -ms-transition: -ms-transform 800ms ease-in-out;
-  -o-transition: -o-transform 800ms ease-in-out;
   transition: transform 800ms ease-in-out;
-  -webkit-transform: translateY(0%);
-  -moz-transform: translateY(0%);
-  -ms-transform: translateY(0%);
-  -o-transform: translateY(0%);
   transform: translateY(0%);
 }
 .card-holster.active .shine {
   box-shadow: 0px 0px 90px 15px rgba(255, 255, 255, 0.3);
-  -webkit-transform: translateY(0px) translateX(0px) rotateZ(-35deg);
-  -moz-transform: translateY(0px) translateX(0px) rotateZ(-35deg);
-  -ms-transform: translateY(0px) translateX(0px) rotateZ(-35deg);
-  -o-transform: translateY(0px) translateX(0px) rotateZ(-35deg);
   transform: translateY(0px) translateX(0px) rotateZ(-35deg);
 }
 .card-holster.higher {
-  -webkit-transform: translateY(-250%);
-  -moz-transform: translateY(-250%);
-  -ms-transform: translateY(-250%);
-  -o-transform: translateY(-250%);
   transform: translateY(-250%);
 }
 .card-holster.higher .shine {
   box-shadow: 0px 0px 90px 30px rgba(255, 255, 255, 0.3);
-  -webkit-transform: translateY(-150px) translateX(-150px) rotateZ(-35deg);
-  -moz-transform: translateY(-150px) translateX(-150px) rotateZ(-35deg);
-  -ms-transform: translateY(-150px) translateX(-150px) rotateZ(-35deg);
-  -o-transform: translateY(-150px) translateX(-150px) rotateZ(-35deg);
   transform: translateY(-150px) translateX(-150px) rotateZ(-35deg);
 }
 .card-holster.lower {
-  -webkit-transform: translateY(250%);
-  -moz-transform: translateY(250%);
-  -ms-transform: translateY(250%);
-  -o-transform: translateY(250%);
   transform: translateY(250%);
 }
 .card-holster.lower .shine {
   box-shadow: 0px 0px 190px 50px rgba(255, 255, 255, 0.2);
-  -webkit-transform: translateY(150px) translateX(150px) rotateZ(-35deg);
-  -moz-transform: translateY(150px) translateX(150px) rotateZ(-35deg);
-  -ms-transform: translateY(150px) translateX(150px) rotateZ(-35deg);
-  -o-transform: translateY(150px) translateX(150px) rotateZ(-35deg);
   transform: translateY(150px) translateX(150px) rotateZ(-35deg);
 }
 .card-holster .card {
@@ -389,10 +336,6 @@ body {
   top: 0px;
 }
 .card-holster .card .top-half .shine {
-  -webkit-transition: -webkit-transform 800ms ease-in-out, box-shadow 800ms ease-in-out;
-  -moz-transition: -moz-transform 800ms ease-in-out, box-shadow 800ms ease-in-out;
-  -ms-transition: -ms-transform 800ms ease-in-out, box-shadow 800ms ease-in-out;
-  -o-transition: -o-transform 800ms ease-in-out, box-shadow 800ms ease-in-out;
   transition: transform 800ms ease-in-out, box-shadow 800ms ease-in-out;
   position: absolute;
   width: 260px;
@@ -426,10 +369,6 @@ body {
   font-size: 50px;
 }
 .card-holster .card .bottom-half {
-  -webkit-transition: -webkit-transform 300ms ease;
-  -moz-transition: -moz-transform 300ms ease;
-  -ms-transition: -ms-transform 300ms ease;
-  -o-transition: -o-transform 300ms ease;
   transition: transform 300ms ease;
   position: absolute;
   text-decoration: none;
@@ -468,10 +407,6 @@ body {
   height: 110px;
 }
 .card-holster .card .bottom-half .bottom-bottom-container .font-details {
-  -webkit-transition: opacity 300ms ease;
-  -moz-transition: opacity 300ms ease;
-  -ms-transition: opacity 300ms ease;
-  -o-transition: opacity 300ms ease;
   transition: opacity 300ms ease;
   font-family: "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
   padding-top: 25px;

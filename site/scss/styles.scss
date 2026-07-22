@@ -6,43 +6,6 @@
  */
 
 /*********************************************
- * Mixins
- *********************************************/
-
-@mixin transitionDelay( $duration ) {
-	-webkit-transition-delay: $duration;
-	-moz-transition-delay: $duration;
-	-ms-transition-delay: $duration;
-	-o-transition-delay: $duration;
-	transition-delay: $duration;
-}
-
-@mixin transition( $options ) {
-	-webkit-transition: $options;
-	-moz-transition: $options;
-	-ms-transition: $options;
-	-o-transition: $options;
-	transition: $options;
-}
-
-@mixin transformTransition( $options ) {
-	-webkit-transition: -webkit-transform $options;
-	-moz-transition: -moz-transform $options;
-	-ms-transition: -ms-transform $options;
-	-o-transition: -o-transform $options;
-	transition: transform $options;
-}
-
-@mixin transform( $options ) {
-	-webkit-transform: $options;
-	-moz-transform: $options;
-	-ms-transform: $options;
-	-o-transform: $options;
-	transform: $options;
-}
-
-
-/*********************************************
  * Dark theme tokens
  *********************************************/
 
@@ -105,7 +68,7 @@ body {
 		background: var(--color-surface);
 
 		.color {
-			@include transition(background-color 800ms ease-in-out);
+			transition: background-color 800ms ease-in-out;
 			box-shadow: inset -2px 0 5px -2px rgba(0,0,0,0.1);
 			float: left;
 			width: 100%;
@@ -262,18 +225,6 @@ body {
 	}
 }
 
-.sharing {
-	position: absolute;
-	bottom: 15px;
-	right: 15px;
-
-	// Damn it twitter, behave!
-	.twitter-share-button {
-		vertical-align: bottom;
-		margin-right: 10px;
-	}
-}
-
 .us {
 	font-family: "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", Geneva, Verdana, sans-serif;
 	margin-left: -250px;
@@ -339,9 +290,9 @@ $squareWidth: 10px;
 
 
 .card-holster {
-	-webkit-transform-origin: 50% 50%;
-	-webkit-transform-style: preserve-3d;
-	-webkit-perspective: 1800px;
+	transform-origin: 50% 50%;
+	transform-style: preserve-3d;
+	perspective: 1800px;
 	height: 520px;
 	width: 345px;
 	position: absolute;
@@ -352,38 +303,38 @@ $squareWidth: 10px;
 
 	.shine {
 		box-shadow: 0px 0px 90px 15px rgba(255, 255, 255, 0.3);
-		@include transform(translateY(50px) translateX(0px) rotateZ(-35deg));
+		transform: translateY(50px) translateX(0px) rotateZ(-35deg);
 	}
 
 	&.inactive {
-		@include transformTransition(0ms ease-in-out);
+		transition: transform 0ms ease-in-out;
 	}
 
 	&.active {
-		@include transformTransition(800ms ease-in-out);
-		@include transform(translateY(0%));
+		transition: transform 800ms ease-in-out;
+		transform: translateY(0%);
 
 		.shine {
 			box-shadow: 0px 0px 90px 15px rgba(255, 255, 255, 0.3);
-			@include transform(translateY(0px) translateX(0px) rotateZ(-35deg));
+			transform: translateY(0px) translateX(0px) rotateZ(-35deg);
 		}
 	}
 
 	&.higher {
-		@include transform(translateY(-250%));
+		transform: translateY(-250%);
 
 		.shine {
 			box-shadow: 0px 0px 90px 30px rgba(255, 255, 255, 0.3);
-			@include transform(translateY(-150px) translateX(-150px) rotateZ(-35deg));
+			transform: translateY(-150px) translateX(-150px) rotateZ(-35deg);
 		}
 	}
 
 	&.lower {
-		@include transform(translateY(250%));
+		transform: translateY(250%);
 
 		.shine {
 			box-shadow: 0px 0px 190px 50px rgba(255, 255, 255, 0.2);
-			@include transform(translateY(150px) translateX(150px) rotateZ(-35deg));
+			transform: translateY(150px) translateX(150px) rotateZ(-35deg);
 		}
 	}
 
@@ -444,10 +395,6 @@ $squareWidth: 10px;
 			top: 0px;
 
 			.shine {
-				-webkit-transition: -webkit-transform 800ms ease-in-out, box-shadow 800ms ease-in-out;
-				-moz-transition: -moz-transform 800ms ease-in-out, box-shadow 800ms ease-in-out;
-				-ms-transition: -ms-transform 800ms ease-in-out, box-shadow 800ms ease-in-out;
-				-o-transition: -o-transform 800ms ease-in-out, box-shadow 800ms ease-in-out;
 				transition: transform 800ms ease-in-out, box-shadow 800ms ease-in-out;
 
 				position: absolute;
@@ -489,7 +436,7 @@ $squareWidth: 10px;
 		}
 
 		.bottom-half {
-			@include transformTransition(300ms ease);
+			transition: transform 300ms ease;
 			position: absolute;
 			text-decoration: none;
 			width: 100%;
@@ -532,7 +479,7 @@ $squareWidth: 10px;
 				height: 110px;
 
 				.font-details {
-					@include transition(opacity 300ms ease);
+					transition: opacity 300ms ease;
 					font-family: "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
 					padding-top: 25px;
 					font-weight: bold;
