@@ -1,0 +1,15 @@
+/*********************************************
+ * DARK THEME TOKENS (site)
+ *
+ * Mirrors the extension's dark token set so the site and extension read as
+ * one product.
+ *********************************************/
+:root {
+	--color-bg: #212127;           // page background
+	--color-surface: #212127;      // card / panel surfaces
+	--color-text: #e9e3d5;         // primary text
+	--color-text-muted: #d5ccba;   // secondary text
+	--color-accent: #b6cfd0;       // focus outline / accent
+	--nt-surface: rgba(255, 255, 255, 0.08);       // new-tab indicator circle
+	--nt-surface-hover: rgba(255, 255, 255, 0.14);
+}

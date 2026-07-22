@@ -56,7 +56,8 @@
 
         // Nice, a ton of setTimeouts. Cool Tim, What were you thinking?
         setTimeout(() => {
-            body.style.backgroundColor = '#212127'; // This fades in the bg color.
+            // Fade in the themed page background (light or dark build).
+            body.style.backgroundColor = getComputedStyle(document.documentElement).getPropertyValue('--color-bg').trim();
             assignFirstColorSet();
             loader(colorSet.colors);
         }, 0);

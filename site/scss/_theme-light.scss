@@ -1,0 +1,15 @@
+/*********************************************
+ * LIGHT THEME TOKENS (site)
+ *
+ * The original Palettab light site palette, mapped onto the same token names
+ * as the dark theme.
+ *********************************************/
+:root {
+	--color-bg: #f8f8f8;           // page background
+	--color-surface: #ffffff;      // card / panel surfaces
+	--color-text: #292e36;         // primary text
+	--color-text-muted: #aaaaaa;   // secondary text
+	--color-accent: #4d7bd6;       // focus outline / accent
+	--nt-surface: rgba(0, 0, 0, 0.05);             // new-tab indicator circle
+	--nt-surface-hover: rgba(0, 0, 0, 0.10);
+}

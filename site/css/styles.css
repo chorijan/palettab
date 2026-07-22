@@ -1,3 +1,19 @@
+/*********************************************
+ * DARK THEME TOKENS (site)
+ *
+ * Mirrors the extension's dark token set so the site and extension read as
+ * one product.
+ *********************************************/
+:root {
+  --color-bg: #212127;
+  --color-surface: #212127;
+  --color-text: #e9e3d5;
+  --color-text-muted: #d5ccba;
+  --color-accent: #b6cfd0;
+  --nt-surface: rgba(255, 255, 255, 0.08);
+  --nt-surface-hover: rgba(255, 255, 255, 0.14);
+}
+
 /*!
  * site
  *
@@ -5,21 +21,11 @@
  * Copyright (C) 2013 Tim Holman, http://tholman.com
  */
 /*********************************************
- * Dark theme tokens
- *********************************************/
-/**
- *  Mirrors the extension's dark token set (app/scss/styles.scss) so the
- *  site and extension read as one product.
- */
-:root {
-  --color-surface: #212127;
-  --color-text: #e9e3d5;
-  --color-text-muted: #d5ccba;
-  --color-accent: #b6cfd0;
-}
-
-/*********************************************
- * Site
+ * Site (themeless base)
+ *
+ * Colors come from CSS custom properties defined by the theme entry
+ * (dark.scss / light.scss -> _theme-dark.scss / _theme-light.scss), matching
+ * the extension's token set so the two read as one product.
  *********************************************/
 * {
   -webkit-font-smoothing: antialiased;
@@ -37,7 +43,7 @@ html, body {
 }
 
 body {
-  background: var(--color-surface);
+  background: var(--color-bg);
   min-width: 1050px;
 }
 
@@ -127,7 +133,7 @@ body {
   height: 0.92em;
   border-radius: 50%;
   vertical-align: -0.14em;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--nt-surface);
 }
 .right header .new-tab-indicator svg {
   display: block;
@@ -155,7 +161,7 @@ body {
   transition: opacity 120ms ease;
 }
 .right header .new-tab-indicator:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--nt-surface-hover);
 }
 .right header .new-tab-indicator:hover::after {
   opacity: 1;
