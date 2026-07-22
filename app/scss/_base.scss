@@ -6,26 +6,10 @@
  */
 
 /*********************************************
- * DARK THEME TOKENS
- *********************************************/
-
-/**
- *  Shared dark palette. These are the single source of truth for the
- *  extension's colors; the landing site mirrors the same token set.
- *  See textColorFor() in js/palettab.js for the per-swatch text color.
- */
-:root {
-	--color-surface: #212127;      // page + all card / panel / footer surfaces
-	--color-text: #e9e3d5;         // primary text
-	--color-text-bright: #fbf7f1;  // brightest text (contrast helper light value)
-	--color-text-strong: #e3dcce;  // reload icon
-	--color-text-muted: #d5ccba;   // secondary / creator text
-	--color-accent: #b6cfd0;       // logo accent
-	--color-accent-alt: #bf96aa;   // footer links
-}
-
-/*********************************************
  * MAIN
+ *
+ * Themeless base. Colors come from CSS custom properties defined by the
+ * theme entry (dark.scss / light.scss -> _theme-dark.scss / _theme-light.scss).
  *********************************************/
 
 * {
@@ -45,7 +29,7 @@ html, body, .main {
 
 body {
 	transition: background-color 1000ms linear;
-    background-color: var(--color-surface);
+    background-color: var(--color-bg);
 	overflow: hidden;
 
   	transform-style: preserve-3d;
@@ -559,6 +543,7 @@ footer {
 				padding-top: 16px;
 				font-size: 12px;
 				left: 50%;
+				color: var(--color-text-muted);
 
 				a {
 					text-decoration: none;

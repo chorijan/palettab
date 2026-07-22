@@ -1,18 +1,12 @@
-/*!
- * Palettab!
- *
- * MIT licensed
- * Copyright (C) 2013 Tim Holman, http://tholman.com
- */
 /*********************************************
  * DARK THEME TOKENS
+ *
+ * Single source of truth for the extension's dark colors; the landing site
+ * mirrors the same token set. See textColorFor() in js/palettab.js for the
+ * per-swatch hex-label color (theme-independent).
  *********************************************/
-/**
- *  Shared dark palette. These are the single source of truth for the
- *  extension's colors; the landing site mirrors the same token set.
- *  See textColorFor() in js/palettab.js for the per-swatch text color.
- */
 :root {
+  --color-bg: #212127;
   --color-surface: #212127;
   --color-text: #e9e3d5;
   --color-text-bright: #fbf7f1;
@@ -22,8 +16,17 @@
   --color-accent-alt: #bf96aa;
 }
 
+/*!
+ * Palettab!
+ *
+ * MIT licensed
+ * Copyright (C) 2013 Tim Holman, http://tholman.com
+ */
 /*********************************************
  * MAIN
+ *
+ * Themeless base. Colors come from CSS custom properties defined by the
+ * theme entry (dark.scss / light.scss -> _theme-dark.scss / _theme-light.scss).
  *********************************************/
 * {
   -webkit-font-smoothing: antialiased;
@@ -42,7 +45,7 @@ html, body, .main {
 
 body {
   transition: background-color 1000ms linear;
-  background-color: var(--color-surface);
+  background-color: var(--color-bg);
   overflow: hidden;
   transform-style: preserve-3d;
   perspective: 1800px;
@@ -468,6 +471,7 @@ footer .footer-item .footer-bottom .about {
   padding-top: 16px;
   font-size: 12px;
   left: 50%;
+  color: var(--color-text-muted);
 }
 footer .footer-item .footer-bottom .about a {
   text-decoration: none;

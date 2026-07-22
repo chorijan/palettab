@@ -1,0 +1,16 @@
+/*********************************************
+ * LIGHT THEME TOKENS
+ *
+ * The original Palettab light palette, mapped onto the same token names as
+ * the dark theme so the shared base (_base.scss) renders either variant.
+ *********************************************/
+:root {
+	--color-bg: #f8f8f8;           // page background (body fade; read by palettab.js)
+	--color-surface: #ffffff;      // cards / panels / footer surfaces
+	--color-text: #000000;         // primary text
+	--color-text-bright: #fbf7f1;  // brightest text (contrast helper light value)
+	--color-text-strong: #111111;  // reload icon
+	--color-text-muted: #cccccc;   // secondary / creator text
+	--color-accent: #b2d4dc;       // logo accent
+	--color-accent-alt: #bb84a6;   // footer links
+}

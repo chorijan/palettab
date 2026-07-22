@@ -6,22 +6,11 @@
  */
 
 /*********************************************
- * Dark theme tokens
- *********************************************/
-
-/**
- *  Mirrors the extension's dark token set (app/scss/styles.scss) so the
- *  site and extension read as one product.
- */
-:root {
-	--color-surface: #212127;      // page + card / panel surfaces
-	--color-text: #e9e3d5;         // primary text
-	--color-text-muted: #d5ccba;   // secondary text
-	--color-accent: #b6cfd0;       // logo accent
-}
-
-/*********************************************
- * Site
+ * Site (themeless base)
+ *
+ * Colors come from CSS custom properties defined by the theme entry
+ * (dark.scss / light.scss -> _theme-dark.scss / _theme-light.scss), matching
+ * the extension's token set so the two read as one product.
  *********************************************/
 
 * {
@@ -40,7 +29,7 @@ html, body {
 }
 
 body {
-	background: var(--color-surface);
+	background: var(--color-bg);
 	min-width: 1050px;
 }
 
@@ -144,7 +133,7 @@ body {
 			height: 0.92em;
 			border-radius: 50%;
 			vertical-align: -0.14em;
-			background: rgba(255, 255, 255, 0.08);
+			background: var(--nt-surface);
 
 			svg {
 				display: block;
@@ -175,7 +164,7 @@ body {
 			}
 
 			&:hover {
-				background: rgba(255, 255, 255, 0.14);
+				background: var(--nt-surface-hover);
 
 				&::after {
 					opacity: 1;
