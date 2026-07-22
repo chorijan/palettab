@@ -11,10 +11,12 @@ This is a **maintained fork** of the original
 extension ecosystem:
 
 - **Manifest V3** — migrated from the deprecated MV2 so it loads in modern Chrome.
-- **Dark theme** — the interface and landing page use a shared dark palette.
-  The extension's dark styling and dynamic per-swatch text color come from
-  [efskap/palettab-dark](https://github.com/efskap/palettab-dark); the dark
-  landing page is new here.
+- **Light & dark builds** — the extension and landing page ship as two variants
+  from one source: the original **light** look and a **dark** theme, each with all
+  the fixes/modernizations. The dark styling and dynamic per-swatch text color
+  come from [efskap/palettab-dark](https://github.com/efskap/palettab-dark).
+- **Modernized code** — standard (unprefixed) CSS and ES2015+ JS, `navigator.clipboard`
+  for hex copy; no reliance on Firefox's `-webkit-` compatibility layer.
 - **Modern new-tab indicator** — the landing page's old Chrome "+" image is now
   an inline, theme-aware SVG.
 
@@ -52,7 +54,8 @@ site/    the marketing / landing page
 
 1. Visit `chrome://extensions`.
 2. Enable **Developer mode** (top right).
-3. Click **Load unpacked** and select the `app/` folder.
+3. Click **Load unpacked** and select `app/` (dark, the default source) — or run
+   `./scripts/build.sh` and select `dist/extension-light` / `dist/extension-dark`.
 4. Open a new tab.
 
 There is **no background service worker to inspect** — Palettab is only a
@@ -65,49 +68,70 @@ options page, so nothing runs outside the new-tab page itself.
 2. Click **Load Temporary Add-on…** and select `app/manifest.json`.
 3. Open a new tab.
 
-## Development
+## Build the variants
 
-Styles are written in SCSS and compiled to CSS. Any Dart Sass works; a version
-pinned for older Node is shown below.
+One script compiles both themes and assembles ready-to-use packages:
 
 ```bash
-# extension styles
-npx sass app/scss/styles.scss app/css/styles.css
+./scripts/build.sh
+```
 
-# site styles
-npx sass site/scss/styles.scss site/css/styles.css
+Output (git-ignored):
+
+```
+dist/extension-dark    dist/extension-light    # load-unpacked / zip for the stores
+dist/site-dark         dist/site-light         # deployable static site
+```
+
+The extension packages get a per-variant `manifest.json` — name **"Palettab"** /
+gecko id `@palettab-newtab` (light) vs **"Palettab (Dark)"** / `@palettab-newtab-dark`
+(dark) — so both can be installed side by side in Firefox.
+
+## Development
+
+Styles are SCSS; any Dart Sass works (a version pinned for older Node is shown).
+Each project has a themeless `_base.scss` plus `_theme-light.scss` / `_theme-dark.scss`,
+combined by the `light.scss` / `dark.scss` entry points:
+
+```bash
+# compile a single variant by hand (build.sh does all four)
+npx sass app/scss/dark.scss  app/css/styles.css
+npx sass app/scss/light.scss app/css/styles.light.css
 
 # preview the site
 python3 -m http.server 8123 --directory site   # then open http://localhost:8123
 ```
 
-### Dark theme tokens
+### Theme tokens
 
-Colors are driven by a single `:root` token set, mirrored in both
-`app/scss/styles.scss` and `site/scss/styles.scss`:
+Colors are driven by a `:root` token set (`_theme-*.scss`), mirrored between the
+extension and the site. The extension's page-fade background is read from
+`--color-bg` in `app/js/palettab.js`, so no per-variant JS is needed.
 
-| Token                  | Value     | Use                              |
-| ---------------------- | --------- | -------------------------------- |
-| `--color-surface`      | `#212127` | page, cards, panels, footer      |
-| `--color-text`         | `#e9e3d5` | primary text                     |
-| `--color-text-muted`   | `#d5ccba` | secondary / creator text         |
-| `--color-accent`       | `#b6cfd0` | logo accent                      |
-| `--color-text-strong`  | `#e3dcce` | reload icon (extension)          |
-| `--color-text-bright`  | `#fbf7f1` | brightest hex label (extension)  |
+| Token                  | Dark      | Light     | Use                              |
+| ---------------------- | --------- | --------- | -------------------------------- |
+| `--color-bg`           | `#212127` | `#f8f8f8` | page background                  |
+| `--color-surface`      | `#212127` | `#ffffff` | cards, panels, footer            |
+| `--color-text`         | `#e9e3d5` | `#000000` | primary text                     |
+| `--color-text-muted`   | `#d5ccba` | `#cccccc` | secondary / creator text         |
+| `--color-accent`       | `#b6cfd0` | `#b2d4dc` | logo accent                      |
+| `--color-text-strong`  | `#e3dcce` | `#111111` | reload icon (extension)          |
 
-Per-swatch hex labels in the extension pick dark or light text automatically
-via `textColorFor()` in `app/js/palettab.js` (ITU-R BT.709 luma).
+Per-swatch hex labels pick dark or light text automatically via `textColorFor()`
+in `app/js/palettab.js` (ITU-R BT.709 luma) — independent of the page theme.
 
 ## Packaging the extension
 
-Zip the contents of `app/` (not the folder itself) and upload the archive to the
-target store's developer dashboard.
+Run `./scripts/build.sh`, then zip the **contents** of `dist/extension-light` or
+`dist/extension-dark` and upload to the target store's developer dashboard.
 
 ## Differences from upstream
 
 - Manifest V3 (`manifest_version: 3`), `browser_specific_settings.gecko` for
   Firefox, `permissions: []`, and an `icons` block.
-- Dark theme across the extension and site, tokenized into CSS variables.
+- Light **and** dark builds from one tokenized source (`scripts/build.sh`).
+- Standard, unprefixed CSS and ES2015+ JS (`navigator.clipboard`, `animationend`),
+  so nothing depends on Firefox's `-webkit-` compat layer.
 - Landing-page new-tab indicator replaced with an inline SVG.
 
 ## License
