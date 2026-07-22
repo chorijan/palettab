@@ -1,54 +1,29 @@
-var loader = (function() {
+// Snake-like color loader shown while the cards are being prepared.
+// Callable as loader(colors) to start; loader.stop() to hide it.
+const loader = (() => {
 
     'use strict';
-    var palette;
-    var body, loader, squares;
-    var interval;
-
-    var initPeriod = 8;
-
-    /* -------------------------
-    /* UTILS
-    /* -------------------------*/
-
-    // Soft object augmentation
-    function extend( target, source ) {
-
-        for ( var key in source ) {
-            if ( !( key in target ) ) {
-                target[ key ] = source[ key ];
-            }
-        }
-
-        return target;
-    }
-
-    function init() {
-    	start();
-    }
+    let palette, loaderEl, squares, interval;
 
     function start() {
-
-    	interval = setInterval( iterateColors, 50 );
+        interval = setInterval(iterateColors, 50);
     }
 
     function iterateColors() {
+        for (let i = 0; i < palette.length; i++) {
+            squares[i].style.backgroundColor = '#' + palette[i];
+        }
 
-		var i = 0;
-		for( var i; i < palette.length; i++ ) {
-			squares[i].style.backgroundColor = '#' + palette[i];
-		}
-
-		// Move last item in array to first
-		palette.splice(0, 0, palette.splice(palette.length - 1, 1)[0]);
+        // Move last item in array to first
+        palette.splice(0, 0, palette.splice(palette.length - 1, 1)[0]);
     }
 
     function stop() {
-    	clearInterval( interval );
-        loader.style.display = 'none';
+        clearInterval(interval);
+        loaderEl.style.display = 'none';
     }
 
-    function main( colors ) {
+    function main(colors) {
 
         // There is always 5 colors.
         palette = [
@@ -64,10 +39,9 @@ var loader = (function() {
         ];
 
         // Caching
-        body               = document.body;
-        loader             = document.querySelector( '.loader' );
-        var squareElements = document.querySelectorAll( '.loader .square' );
-        
+        loaderEl = document.querySelector('.loader');
+        const squareElements = document.querySelectorAll('.loader .square');
+
         // Arranged square elements so they look snake like!
         squares = [
             squareElements[0],
@@ -79,14 +53,13 @@ var loader = (function() {
             squareElements[6],
             squareElements[3],
             squareElements[4]
-        ]
+        ];
 
         // Initialize
-        init();
+        start();
     }
 
-    return extend( main, {
-        stop: stop
-    });
+    main.stop = stop;
+    return main;
 
 })();
