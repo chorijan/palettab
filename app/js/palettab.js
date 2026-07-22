@@ -80,7 +80,7 @@ var Palettab = (function() {
 
         // Nice, a ton of setTimeouts. Cool Tim, What were you thinking?
         setTimeout( function() {
-            body.style.backgroundColor = '#f8f8f8'; // This fades in the bg color.
+            body.style.backgroundColor = '#212127'; // This fades in the bg color.
             assignFirstColorSet();
             loader( colorSet.colors );
         }, 0 );
@@ -327,6 +327,19 @@ var Palettab = (function() {
         assignColors( colorSet );
     }
 
+    // Pick a legible text color for a given swatch so the hex label stays
+    // readable on both very light and dark palette colors.
+    function textColorFor( color ) {
+        var c = color.substring( 1 );    // strip #
+        var rgb = parseInt( c, 16 );     // convert rrggbb to decimal
+        var r = ( rgb >> 16 ) & 0xff;    // extract red
+        var g = ( rgb >>  8 ) & 0xff;    // extract green
+        var b = ( rgb >>  0 ) & 0xff;    // extract blue
+
+        var luma = 0.2126 * r + 0.7152 * g + 0.0722 * b; // per ITU-R BT.709
+        return luma > 216 ? '#212127' : '#fbf7f1';
+    }
+
     function assignColors( set ) {
 
         var colorSet = set.colors;
@@ -344,6 +357,7 @@ var Palettab = (function() {
             var hashColor = '#' + colorSet[i];
             card.main.setAttribute( 'data-color', hashColor );
             card.colorWrapper.style.backgroundColor = hashColor;
+            card.colorWrapper.style.color = textColorFor( hashColor );
             card.hex.innerHTML = hashColor;
             card.eye.style.fill = hashColor;
         }

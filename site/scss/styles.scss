@@ -43,6 +43,21 @@
 
 
 /*********************************************
+ * Dark theme tokens
+ *********************************************/
+
+/**
+ *  Mirrors the extension's dark token set (app/scss/styles.scss) so the
+ *  site and extension read as one product.
+ */
+:root {
+	--color-surface: #212127;      // page + card / panel surfaces
+	--color-text: #e9e3d5;         // primary text
+	--color-text-muted: #d5ccba;   // secondary text
+	--color-accent: #b6cfd0;       // logo accent
+}
+
+/*********************************************
  * Site
  *********************************************/
 
@@ -58,11 +73,11 @@ html, body {
 	width: 100%;
 	padding: 0px;
 	margin: 0px;
-	color: #292e36;
+	color: var(--color-text);
 }
 
 body {
-	background: url( '/img/bg.jpg' );
+	background: var(--color-surface);
 	min-width: 1050px;
 }
 
@@ -87,7 +102,7 @@ body {
 		height: 100%;
 		width: 100%;
 		float: left;
-		background: #eee;
+		background: var(--color-surface);
 
 		.color {
 			@include transition(background-color 800ms ease-in-out);
@@ -154,8 +169,55 @@ body {
 		line-height: 60px;
 		font-size: 60px;
 
-		img {
-			margin-bottom: -7px;
+		// Inline stand-in for Chrome's current new-tab button: a round-capped
+		// "+" centred in a circular hover surface, with a "New tab" tooltip on
+		// hover. Inherits the header text color via currentColor.
+		.new-tab-indicator {
+			position: relative;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 0.92em;
+			height: 0.92em;
+			border-radius: 50%;
+			vertical-align: -0.14em;
+			background: rgba(255, 255, 255, 0.08);
+
+			svg {
+				display: block;
+				width: 0.6em;
+				height: 0.6em;
+			}
+
+			// "New tab" tooltip, mirroring Chrome's hovered state.
+			&::after {
+				content: attr(data-tip);
+				position: absolute;
+				top: calc(100% + 0.16em);
+				left: 50%;
+				transform: translateX(-50%);
+				padding: 0.1em 0.5em;
+				border-radius: 0.15em;
+				background: #3c3c43;
+				color: #f1f3f5;
+				font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+				font-weight: normal;
+				font-size: 0.24em;
+				line-height: 1.5;
+				letter-spacing: 0.3px;
+				white-space: nowrap;
+				opacity: 0;
+				pointer-events: none;
+				transition: opacity 120ms ease;
+			}
+
+			&:hover {
+				background: rgba(255, 255, 255, 0.14);
+
+				&::after {
+					opacity: 1;
+				}
+			}
 		}
 	}
 
@@ -192,6 +254,11 @@ body {
     	&:active {
       		background: linear-gradient(to top, #5c8ded 0%, #5587da 100%);
       	}
+
+		&:focus-visible {
+			outline: 2px solid var(--color-accent);
+			outline-offset: 2px;
+		}
 	}
 }
 
@@ -214,7 +281,7 @@ body {
 	font-size: 12px;
 	bottom: 15px;
 	height: 20px;
-	color: #aaa;
+	color: var(--color-text-muted);
 	left: 50%;
 	line-height: 25px;
 	vertical-align: top;
@@ -228,7 +295,7 @@ body {
 
 	a {
 		vertical-align: top;
-		color: #aaa;
+		color: var(--color-text-muted);
 	}
 }
 
@@ -325,7 +392,7 @@ $squareWidth: 10px;
 		position: absolute;
 		text-align: center;
 		border-radius: 5px;
-		background: #fff;
+		background: var(--color-surface);
 		overflow: hidden;
 		z-index: 2;
 		height: 520px;
@@ -436,7 +503,7 @@ $squareWidth: 10px;
 				.left-part, .right-part {
 					width: 50%;
 					height: 100%;
-					background: #fff;
+					background: var(--color-surface);
 				}
 
 				.left-part {
@@ -454,14 +521,14 @@ $squareWidth: 10px;
 					margin-left: -20px;
 					height: 13px;
 					width: 40px;
-					fill: #FFF;
+					fill: var(--color-surface);
 					left: 50%;
 					top: 0px;
 				}
 			}
 
 			.bottom-bottom-container {
-				background: #fff;
+				background: var(--color-surface);
 				height: 110px;
 
 				.font-details {
@@ -473,14 +540,14 @@ $squareWidth: 10px;
 					.name {
 						letter-spacing: 0.5px;
 						font-size: 20px;
-						color: #000;
+						color: var(--color-text);
 					}
 
 					.creator {
 						letter-spacing: 0.4px;
 						margin-top: 4px;
 						font-size: 14px;
-						color: #cccccc;
+						color: var(--color-text-muted);
 					}
 				}
 			}
