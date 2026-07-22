@@ -1,2 +1,5 @@
 .sass-cache
 *map
+
+# build output
+dist/
