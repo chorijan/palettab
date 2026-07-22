@@ -490,6 +490,7 @@ footer .footer-item .footer-bottom .about {
   padding-top: 16px;
   font-size: 12px;
   left: 50%;
+  color: var(--color-text-muted);
 }
 footer .footer-item .footer-bottom .about a {
   text-decoration: none;
